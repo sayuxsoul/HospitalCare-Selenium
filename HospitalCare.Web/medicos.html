@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HospitalCare | Médicos</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dashboard-container">
+
+        <!-- Menú lateral de navegación -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <div class="sidebar-logo">H</div>
+                <div>
+                    <h2>HospitalCare</h2>
+                    <span>Gestión médica</span>
+                </div>
+            </div>
+
+            <p class="sidebar-section-title">MENÚ PRINCIPAL</p>
+
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item">
+                    <span>⌂</span> Inicio
+                </a>
+
+                <a href="pacientes.html" class="nav-item">
+                    <span>♙</span> Pacientes
+                </a>
+
+                <a href="medicos.html" class="nav-item active">
+                    <span>⚕</span> Médicos
+                </a>
+
+                <a href="citas.html" class="nav-item">
+                    <span>▦</span> Citas
+                </a>
+
+                <a href="consultas.html" class="nav-item">
+                    <span>▤</span> Consultas
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-user">
+                    <div class="user-avatar">A</div>
+                    <div>
+                        <strong>Administrador</strong>
+                        <small>Cuenta administrativa</small>
+                    </div>
+                </div>
+
+                <button id="logoutButton" class="logout-button" type="button">
+                    Cerrar sesión
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- Contenido principal -->
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+
+                <div>
+                    <span class="welcome-label">
+                        GESTIÓN DEL PERSONAL MÉDICO
+                    </span>
+
+                    <h1>Médicos</h1>
+
+                    <p>
+                        Administra la información y el personal médico de la clínica.
+                    </p>
+                </div>
+
+                <div class="header-date">
+                    <span>Fecha actual</span>
+                    <strong id="currentDate">--</strong>
+                </div>
+
+            </header>
+
+            <!-- Indicadores estadísticos -->
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-icon green">M</div>
+
+                    <div>
+                        <p>Total de médicos</p>
+                        <h2 id="totalMedicos">--</h2>
+                        <small>Médicos registrados</small>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon blue">E</div>
+
+                    <div>
+                        <p>Especialidades</p>
+                        <h2 id="totalEspecialidades">--</h2>
+                        <small>Áreas médicas disponibles</small>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon orange">A</div>
+
+                    <div>
+                        <p>Médicos activos</p>
+                        <h2 id="medicosActivos">--</h2>
+                        <small>Personal disponible</small>
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- Directorio médico -->
+            <section class="content-card">
+
+                <div class="card-heading">
+
+                    <div>
+                        <h2>Directorio médico</h2>
+                        <p>
+                            Consulta y administra los médicos registrados.
+                        </p>
+                    </div>
+
+                    <button
+                        class="patients-add-button"
+                        id="newDoctorButton"
+                        type="button">
+                        + Nuevo médico
+                    </button>
+
+                </div>
+
+                <!-- Buscador -->
+                <div class="patients-toolbar">
+
+                    <input
+                        type="search"
+                        id="searchDoctor"
+                        placeholder="Buscar médico por nombre..."
+                        aria-label="Buscar médico por nombre">
+
+                    <button
+                        id="searchDoctorButton"
+                        type="button">
+                        Buscar
+                    </button>
+
+                </div>
+
+                <!-- Tabla de médicos -->
+                <div class="table-container">
+
+                    <table class="patients-table">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Apellido</th>
+                                <th>Especialidad</th>
+                                <th>Teléfono</th>
+                                <th>Correo</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="doctorsTableBody">
+
+                            <tr>
+                                <td colspan="8" class="table-empty">
+                                    Cargando médicos...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- Pie de página -->
+            <footer class="dashboard-footer">
+                <p>
+                    © 2026 HospitalCare. Sistema de gestión de clínica.
+                </p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- Archivo JavaScript encargado de la gestión de médicos -->
+    <script src="js/medicos.js"></script>
+
+</body>
+</html>

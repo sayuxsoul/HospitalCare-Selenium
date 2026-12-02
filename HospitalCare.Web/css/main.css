@@ -1,0 +1,1108 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f4f7f5;
+    color: #24352d;
+}
+
+.login-body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+}
+
+.login-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    max-width: 1050px;
+    min-height: 620px;
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 15px 50px rgba(30, 70, 50, 0.09);
+}
+
+.login-brand {
+    position: relative;
+    background: #147d55;
+    color: white;
+    padding: 65px 55px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.brand-logo {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    color: #147d55;
+    font-size: 30px;
+    font-weight: 800;
+    border-radius: 16px;
+    margin-bottom: 25px;
+}
+
+.login-brand h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.login-brand p {
+    max-width: 330px;
+    line-height: 1.8;
+    color: #e0f3e9;
+    font-size: 15px;
+}
+
+.brand-decoration {
+    position: absolute;
+    right: 35px;
+    bottom: -100px;
+    font-size: 350px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.07);
+}
+
+.login-form-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 55px;
+}
+
+.login-form {
+    width: 100%;
+    max-width: 370px;
+}
+
+.welcome-label {
+    color: #16865b;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.login-form h2 {
+    font-size: 32px;
+    margin: 14px 0 10px;
+}
+
+.login-form > p {
+    color: #829087;
+    font-size: 14px;
+    margin-bottom: 35px;
+}
+
+.login-form label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 20px 0 9px;
+}
+
+.login-form input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #dce5df;
+    border-radius: 10px;
+    outline: none;
+    font-size: 14px;
+    background: #fbfdfb;
+}
+
+.login-form input:focus {
+    border-color: #16865b;
+    box-shadow: 0 0 0 3px rgba(22,134,91,0.10);
+}
+
+.login-form button {
+    width: 100%;
+    margin-top: 30px;
+    padding: 16px;
+    border: none;
+    border-radius: 10px;
+    background: #147d55;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.login-form button:hover {
+    background: #106744;
+}
+
+#loginMessage {
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+@media (max-width: 750px) {
+    .login-container {
+        grid-template-columns: 1fr;
+    }
+
+    .login-brand {
+        padding: 40px;
+        min-height: 240px;
+    }
+
+    .login-form-section {
+        padding: 40px 25px;
+    }
+
+    .login-brand h1 {
+        font-size: 30px;
+    }
+}
+
+
+/* =========================================
+   DASHBOARD PRINCIPAL - HOSPITALCARE
+========================================= */
+
+.dashboard-body {
+    min-height: 100vh;
+    background: #f4f7f5;
+    color: #26382f;
+}
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Menú lateral */
+
+.sidebar {
+    width: 255px;
+    min-height: 100vh;
+    background: #ffffff;
+    border-right: 1px solid #e8eee9;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 50px;
+}
+
+.sidebar-logo {
+    width: 45px;
+    height: 45px;
+    border-radius: 13px;
+    background: #147d55;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.sidebar-brand h2 {
+    font-size: 17px;
+    color: #24352d;
+}
+
+.sidebar-brand span {
+    display: block;
+    font-size: 11px;
+    color: #89968e;
+    margin-top: 4px;
+}
+
+.sidebar-section-title {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: #9aa69e;
+    margin: 0 0 15px 12px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 14px;
+    text-decoration: none;
+    color: #78877e;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 10px;
+    transition: 0.2s;
+}
+
+.nav-item span {
+    width: 20px;
+    text-align: center;
+    font-size: 19px;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background: #eaf5ef;
+    color: #147d55;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 5px;
+    border-top: 1px solid #edf1ee;
+}
+
+.user-avatar {
+    width: 38px;
+    height: 38px;
+    background: #dff1e6;
+    color: #147d55;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+}
+
+.sidebar-user strong {
+    display: block;
+    font-size: 12px;
+}
+
+.sidebar-user small {
+    display: block;
+    font-size: 10px;
+    color: #89968e;
+    margin-top: 4px;
+}
+
+.logout-button {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #f0dada;
+    border-radius: 9px;
+    background: #fffafa;
+    color: #c34d4d;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.logout-button:hover {
+    background: #fff0f0;
+}
+
+/* Contenido principal */
+
+.dashboard-main {
+    flex: 1;
+    padding: 40px;
+    min-width: 0;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.dashboard-header h1 {
+    font-size: 27px;
+    margin: 12px 0 8px;
+    color: #24352d;
+}
+
+.dashboard-header p {
+    color: #89968e;
+    font-size: 13px;
+}
+
+.header-date {
+    background: white;
+    border: 1px solid #e8eee9;
+    border-radius: 12px;
+    padding: 12px 18px;
+    text-align: right;
+}
+
+.header-date span,
+.header-date strong {
+    display: block;
+}
+
+.header-date span {
+    font-size: 10px;
+    color: #89968e;
+    margin-bottom: 5px;
+}
+
+.header-date strong {
+    font-size: 13px;
+    color: #147d55;
+}
+
+/* Tarjetas estadísticas */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid #e9efeb;
+    border-radius: 15px;
+    padding: 22px;
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    box-shadow: 0 4px 15px rgba(30, 70, 50, 0.025);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(30, 70, 50, 0.07);
+}
+
+.stat-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    flex-shrink: 0;
+}
+
+.stat-icon.green {
+    background: #e4f4e9;
+    color: #16865b;
+}
+
+.stat-icon.blue {
+    background: #e8f0fc;
+    color: #4779c5;
+}
+
+.stat-icon.orange {
+    background: #fff2df;
+    color: #d89535;
+}
+
+.stat-icon.purple {
+    background: #f0eaff;
+    color: #8967c7;
+}
+
+.stat-card p {
+    font-size: 12px;
+    color: #89968e;
+    margin: 3px 0 10px;
+}
+
+.stat-card h2 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.stat-card small {
+    font-size: 10px;
+    color: #a1aaa4;
+}
+
+/* Tarjetas de contenido */
+
+.dashboard-content {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 20px;
+}
+
+.content-card {
+    background: white;
+    border: 1px solid #e9efeb;
+    border-radius: 15px;
+    padding: 25px;
+    min-width: 0;
+}
+
+.card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.card-heading h2 {
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.card-heading p {
+    font-size: 11px;
+    color: #89968e;
+}
+
+.status-indicator {
+    background: #e5f5eb;
+    color: #16865b;
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* Panel de bienvenida */
+
+.welcome-panel {
+    background: #147d55;
+    border-radius: 13px;
+    padding: 30px;
+    min-height: 190px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    overflow: hidden;
+    color: white;
+}
+
+.welcome-panel .welcome-label {
+    color: #c9ebd8;
+}
+
+.welcome-panel h2 {
+    font-size: 21px;
+    margin: 12px 0;
+    color: white;
+}
+
+.welcome-panel p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: #e0f3e9;
+    max-width: 330px;
+}
+
+.welcome-symbol {
+    font-size: 65px;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.2);
+}
+
+/* Estado vacío */
+
+.empty-state {
+    text-align: center;
+    padding: 30px 10px;
+}
+
+.empty-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: #eef5f0;
+    color: #16865b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin: 0 auto 15px;
+}
+
+.empty-state h3 {
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.empty-state p {
+    font-size: 11px;
+    line-height: 1.6;
+    color: #89968e;
+}
+
+.dashboard-footer {
+    text-align: center;
+    padding: 30px 0 10px;
+    color: #a1aaa4;
+    font-size: 11px;
+}
+
+/* Diseño adaptable */
+
+@media (max-width: 1100px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 750px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 20px;
+    }
+
+    .sidebar-brand {
+        margin-bottom: 20px;
+    }
+
+    .sidebar-bottom {
+        margin-top: 20px;
+    }
+
+    .dashboard-main {
+        padding: 22px;
+    }
+
+    .dashboard-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ==========================================
+   ESTILOS GENERALES DE LOS MÓDULOS
+   ========================================== */
+
+/* Encabezados de las páginas */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.page-header h1 {
+    font-size: 30px;
+    color: #24352d;
+    margin: 8px 0;
+}
+
+.page-header p {
+    color: #829087;
+    font-size: 14px;
+}
+
+/* Barra de búsqueda y filtros */
+.patients-toolbar,
+.doctors-toolbar,
+.appointments-toolbar,
+.consultations-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.patients-toolbar input,
+.doctors-toolbar input,
+.appointments-toolbar input,
+.consultations-toolbar input {
+    min-width: 220px;
+    padding: 13px 15px;
+    border: 1px solid #dce5df;
+    border-radius: 9px;
+    outline: none;
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.patients-toolbar input:focus,
+.doctors-toolbar input:focus,
+.appointments-toolbar input:focus,
+.consultations-toolbar input:focus {
+    border-color: #16865b;
+    box-shadow: 0 0 0 3px rgba(22, 134, 91, 0.10);
+}
+
+/* Botones principales */
+.patients-add-button,
+.doctors-add-button,
+.appointments-add-button,
+.consultations-add-button,
+#newDoctorButton,
+#newAppointmentButton,
+#newConsultationButton {
+    padding: 13px 19px;
+    border: none;
+    border-radius: 9px;
+    background: #147d55;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.patients-add-button:hover,
+.doctors-add-button:hover,
+.appointments-add-button:hover,
+.consultations-add-button:hover,
+#newDoctorButton:hover,
+#newAppointmentButton:hover,
+#newConsultationButton:hover {
+    background: #106744;
+}
+
+/* Botones de búsqueda */
+#searchPatientButton,
+#searchDoctorButton,
+#searchAppointmentButton,
+#searchConsultationButton {
+    padding: 13px 20px;
+    border: none;
+    border-radius: 9px;
+    background: #e5f3ec;
+    color: #147d55;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Contenedor de las tablas */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    background: #ffffff;
+    border: 1px solid #e8eee9;
+    border-radius: 13px;
+    margin-top: 20px;
+}
+
+/* Tablas de los módulos */
+.patients-table,
+.doctors-table,
+.appointments-table,
+.consultations-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.patients-table th,
+.doctors-table th,
+.appointments-table th,
+.consultations-table th {
+    padding: 17px 16px;
+    background: #f5f8f6;
+    color: #66766c;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.patients-table td,
+.doctors-table td,
+.appointments-table td,
+.consultations-table td {
+    padding: 16px;
+    border-top: 1px solid #edf1ee;
+    color: #536158;
+    font-size: 13px;
+}
+
+.patients-table tbody tr:hover,
+.doctors-table tbody tr:hover,
+.appointments-table tbody tr:hover,
+.consultations-table tbody tr:hover {
+    background: #f9fcfa;
+}
+
+/* Mensajes cuando no hay registros */
+.table-empty {
+    padding: 35px !important;
+    text-align: center;
+    color: #829087 !important;
+}
+
+/* Tarjetas de estadísticas de los módulos */
+.module-stats {
+    margin-bottom: 25px;
+}
+
+/* Adaptación para pantallas pequeñas */
+@media (max-width: 750px) {
+    .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .patients-toolbar,
+    .doctors-toolbar,
+    .appointments-toolbar,
+    .consultations-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .patients-toolbar input,
+    .doctors-toolbar input,
+    .appointments-toolbar input,
+    .consultations-toolbar input {
+        width: 100%;
+    }
+}
+
+
+/* Ventana emergente del formulario de pacientes */
+.patient-modal[hidden] {
+    display: none;
+}
+
+.patient-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.patient-modal-content {
+    background: #ffffff;
+    width: 100%;
+    max-width: 650px;
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.18);
+}
+
+.modal-close {
+    border: none;
+    background: transparent;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.patient-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 22px;
+}
+
+.patient-form-grid label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.patient-form-grid input {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #d8dee8;
+    border-radius: 7px;
+    outline: none;
+}
+
+.patient-form-grid input:focus {
+    border-color: #16845b;
+}
+
+.patient-form-full {
+    grid-column: 1 / -1;
+}
+
+.patient-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.patient-form-actions button,
+.patient-edit-button,
+.patient-delete-button {
+    border: none;
+    border-radius: 6px;
+    padding: 9px 13px;
+    cursor: pointer;
+}
+
+.patient-form-actions button[type="submit"],
+.patient-edit-button {
+    background: #16845b;
+    color: white;
+}
+
+.patient-form-actions button[type="button"] {
+    background: #e9edf2;
+    color: #263445;
+}
+
+.patient-delete-button {
+    background: #fee2e2;
+    color: #b42318;
+    margin-left: 6px;
+}
+
+.patient-edit-button:hover,
+.patient-delete-button:hover {
+    opacity: 0.85;
+}
+
+#patientFormMessage {
+    color: #b42318;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+    .patient-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .patient-form-full {
+        grid-column: auto;
+    }
+
+    .patient-modal-content {
+        padding: 18px;
+    }
+}
+
+
+/* Modal del módulo de consultas médicas. */
+.consultation-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(15, 23, 42, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.consultation-modal-content {
+    background: #ffffff;
+    width: 100%;
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+}
+
+.consultation-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.consultation-modal-header h2 {
+    margin: 0 0 6px;
+}
+
+.consultation-modal-header p {
+    margin: 0;
+    color: #64748b;
+}
+
+.consultation-modal-header button {
+    border: none;
+    background: transparent;
+    font-size: 28px;
+    cursor: pointer;
+    color: #64748b;
+}
+
+.consultation-modal .form-group {
+    margin-bottom: 17px;
+}
+
+.consultation-modal .form-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: 600;
+}
+
+.consultation-modal .form-group input,
+.consultation-modal .form-group select,
+.consultation-modal .form-group textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #dbe2ea;
+    border-radius: 8px;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.consultation-modal .form-group textarea {
+    resize: vertical;
+}
+
+.consultation-modal .form-group input:focus,
+.consultation-modal .form-group select:focus,
+.consultation-modal .form-group textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.consultation-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.consultation-modal-actions button {
+    border: none;
+    border-radius: 8px;
+    padding: 11px 18px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+#cancelConsultation {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+#saveConsultation {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+#saveConsultation:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.consultation-message {
+    display: none;
+    padding: 11px;
+    border-radius: 8px;
+    margin-top: 12px;
+}
+
+.consultation-message.error {
+    display: block;
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.consultation-message.success {
+    display: block;
+    background: #dcfce7;
+    color: #166534;
+}
+
+.consultation-edit-button {
+    background: #e0edff;
+    color: #1d4ed8;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 12px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.consultation-edit-button:hover {
+    background: #bfdbfe;
+}
+
+@media (max-width: 600px) {
+    .consultation-modal-content {
+        padding: 20px;
+    }
+
+    .consultation-modal-actions {
+        flex-direction: column-reverse;
+    }
+
+    .consultation-modal-actions button {
+        width: 100%;
+    }
+}
+
+
+/* Botón secundario para limpiar los filtros de consultas. */
+#clearConsultationFilters {
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#clearConsultationFilters:hover {
+    background: #e2e8f0;
+    color: #1e293b;
+    border-color: #cbd5e1;
+}
+
+#clearConsultationFilters:active {
+    transform: scale(0.97);
+}

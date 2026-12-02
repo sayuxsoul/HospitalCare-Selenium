@@ -1,0 +1,31 @@
+﻿# Visual Studio
+.vs/
+**/.vs/
+*.user
+*.suo
+
+# .NET
+**/bin/
+**/obj/
+
+# Python
+.venv/
+**/.venv/
+venv/
+**/venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+**/.pytest_cache/
+
+# Local configuration and secrets
+.env
+.env.*
+**/appsettings.Development.json
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+**/appsettings.json

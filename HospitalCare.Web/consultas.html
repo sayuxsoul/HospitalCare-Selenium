@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HospitalCare | Consultas</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="dashboard-body">
+
+    <div class="dashboard-container">
+
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="sidebar-logo">H</div>
+                <div>
+                    <h2>HospitalCare</h2>
+                    <span>Gestión médica</span>
+                </div>
+            </div>
+
+            <p class="sidebar-section-title">MENÚ PRINCIPAL</p>
+
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item">
+                    <span>⌂</span> Inicio
+                </a>
+                <a href="pacientes.html" class="nav-item">
+                    <span>♙</span> Pacientes
+                </a>
+                <a href="medicos.html" class="nav-item">
+                    <span>⚕</span> Médicos
+                </a>
+                <a href="citas.html" class="nav-item">
+                    <span>▦</span> Citas
+                </a>
+                <a href="consultas.html" class="nav-item active">
+                    <span>▤</span> Consultas
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-user">
+                    <div class="user-avatar">A</div>
+                    <div>
+                        <strong>Administrador</strong>
+                        <small>Cuenta administrativa</small>
+                    </div>
+                </div>
+
+                <button id="logoutButton" class="logout-button" type="button">
+                    Cerrar sesión
+                </button>
+            </div>
+        </aside>
+
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+                <div>
+                    <span class="welcome-label">GESTIÓN DE CONSULTAS</span>
+                    <h1>Consultas médicas</h1>
+                    <p>Registra y consulta la información de las atenciones médicas.</p>
+                </div>
+
+                <div class="header-date">
+                    <span>Fecha actual</span>
+                    <strong id="currentDate">--</strong>
+                </div>
+            </header>
+
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-icon green">C</div>
+                    <div>
+                        <p>Total de consultas</p>
+                        <h2 id="totalConsultas">0</h2>
+                        <small>Consultas registradas</small>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon blue">H</div>
+                    <div>
+                        <p>Consultas de hoy</p>
+                        <h2 id="consultasHoy">0</h2>
+                        <small>Atenciones del día</small>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon purple">P</div>
+                    <div>
+                        <p>Pacientes atendidos</p>
+                        <h2 id="pacientesAtendidos">0</h2>
+                        <small>Pacientes con consultas</small>
+                    </div>
+                </article>
+
+            </section>
+
+            <section class="content-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h2>Historial de consultas</h2>
+                        <p>Consulta los registros de atención médica.</p>
+                    </div>
+
+                    <button class="patients-add-button"
+                            id="newConsultationButton"
+                            type="button">
+                        + Nueva consulta
+                    </button>
+                </div>
+
+                <div class="patients-toolbar">
+                    <input
+                        type="search"
+                        id="searchConsultation"
+                        placeholder="Buscar por paciente o médico..."
+                    >
+
+                    <input
+                        type="date"
+                        id="consultationDate"
+                        aria-label="Filtrar por fecha"
+                    >
+
+                    <button id="searchConsultationButton" type="button">
+                        Buscar
+                    </button>
+
+                    <button id="clearConsultationFilters" type="button">
+                        Limpiar
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table class="patients-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Paciente</th>
+                                <th>Médico</th>
+                                <th>Fecha</th>
+                                <th>Motivo</th>
+                                <th>Notas clínicas</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="consultationsTableBody">
+                            <tr>
+                                <td colspan="7" class="table-empty">
+                                    Cargando consultas...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                <p>© 2026 HospitalCare. Sistema de gestión de clínica.</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- Formulario para registrar y editar consultas -->
+    <div id="consultationModal"
+         class="consultation-modal"
+         style="display: none;">
+
+        <div class="consultation-modal-content">
+
+            <div class="consultation-modal-header">
+                <div>
+                    <h2 id="consultationModalTitle">Nueva consulta</h2>
+                    <p>Completa los datos de la atención médica.</p>
+                </div>
+
+                <button id="closeConsultationModal"
+                        type="button"
+                        aria-label="Cerrar">
+                    &times;
+                </button>
+            </div>
+
+            <form id="consultationForm">
+
+                <input type="hidden" id="consultationId">
+
+                <div class="form-group">
+                    <label for="consultationExpediente">Paciente / Expediente</label>
+                    <select id="consultationExpediente" required>
+                        <option value="">Selecciona un expediente</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="consultationDoctor">Médico</label>
+                    <select id="consultationDoctor" required>
+                        <option value="">Selecciona un médico</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="consultationAppointment">Cita relacionada (opcional)</label>
+                    <input
+                        type="number"
+                        id="consultationAppointment"
+                        min="1"
+                        placeholder="ID de la cita, si corresponde"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="consultationReason">Motivo de consulta</label>
+                    <input
+                        type="text"
+                        id="consultationReason"
+                        maxlength="500"
+                        placeholder="Motivo de la atención"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="consultationSymptoms">Síntomas</label>
+                    <textarea
+                        id="consultationSymptoms"
+                        maxlength="2000"
+                        rows="3"
+                        placeholder="Describe los síntomas del paciente">
+                    </textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="consultationNotes">Notas clínicas</label>
+                    <textarea
+                        id="consultationNotes"
+                        maxlength="5000"
+                        minlength="2"
+                        rows="4"
+                        placeholder="Escribe las observaciones clínicas"
+                        required>
+                    </textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="consultationPlan">Plan de seguimiento</label>
+                    <textarea
+                        id="consultationPlan"
+                        maxlength="2000"
+                        rows="3"
+                        placeholder="Indicaciones y seguimiento">
+                    </textarea>
+                </div>
+
+                <div id="consultationMessage" role="status"></div>
+
+                <div class="consultation-modal-actions">
+                    <button id="cancelConsultation"
+                            type="button">
+                        Cancelar
+                    </button>
+
+                    <button id="saveConsultation"
+                            type="submit">
+                        Guardar consulta
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <script src="js/consultas.js"></script>
+
+</body>
+</html>

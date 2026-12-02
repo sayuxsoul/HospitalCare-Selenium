@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HospitalCare | Panel principal</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="dashboard-body">
+
+    <div class="dashboard-container">
+
+        <!-- Menú lateral de navegación -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <div class="sidebar-logo">H</div>
+                <div>
+                    <h2>HospitalCare</h2>
+                    <span>Gestión médica</span>
+                </div>
+            </div>
+
+            <p class="sidebar-section-title">MENÚ PRINCIPAL</p>
+
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item active">
+                    <span>⌂</span> Inicio
+                </a>
+
+                <a href="pacientes.html" class="nav-item">
+                    <span>♙</span> Pacientes
+                </a>
+
+                <a href="medicos.html" class="nav-item">
+                    <span>⚕</span> Médicos
+                </a>
+
+                <a href="citas.html" class="nav-item">
+                    <span>▦</span> Citas
+                </a>
+
+                <a href="consultas.html" class="nav-item">
+                    <span>▤</span> Consultas
+                </a>
+            </nav>
+
+            <!-- Información del usuario -->
+            <div class="sidebar-bottom">
+                <div class="sidebar-user">
+                    <div class="user-avatar">A</div>
+                    <div>
+                        <strong>Administrador</strong>
+                        <small>Cuenta administrativa</small>
+                    </div>
+                </div>
+
+                <button id="logoutButton" class="logout-button">
+                    Cerrar sesión
+                </button>
+            </div>
+
+        </aside>
+
+        <!-- Contenido principal -->
+        <main class="dashboard-main" id="inicio">
+
+            <header class="dashboard-header">
+                <div>
+                    <span class="welcome-label">PANEL DE CONTROL</span>
+                    <h1>¡Bienvenido a HospitalCare!</h1>
+                    <p>Administra las actividades de tu clínica desde un solo lugar.</p>
+                </div>
+
+                <div class="header-date">
+                    <span>Hoy</span>
+                    <strong id="currentDate">--</strong>
+                </div>
+            </header>
+
+            <!-- Tarjetas de estadísticas -->
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-icon green">P</div>
+                    <div>
+                        <p>Total de pacientes</p>
+                        <h2>—</h2>
+                        <small>Información pendiente de conexión</small>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon blue">M</div>
+                    <div>
+                        <p>Médicos registrados</p>
+                        <h2>—</h2>
+                        <small>Información pendiente de conexión</small>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon orange">C</div>
+                    <div>
+                        <p>Citas programadas</p>
+                        <h2>—</h2>
+                        <small>Información pendiente de conexión</small>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon purple">R</div>
+                    <div>
+                        <p>Consultas realizadas</p>
+                        <h2>—</h2>
+                        <small>Información pendiente de conexión</small>
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- Resumen general -->
+            <section class="dashboard-content">
+
+                <div class="content-card">
+                    <div class="card-heading">
+                        <div>
+                            <h2>Resumen general</h2>
+                            <p>Estado actual del sistema</p>
+                        </div>
+
+                        <span class="status-indicator">
+                            Sistema activo
+                        </span>
+                    </div>
+
+                    <div class="welcome-panel">
+                        <div>
+                            <span class="welcome-label">HOSPITALCARE</span>
+
+                            <h2>Una clínica mejor organizada.</h2>
+
+                            <p>
+                                Gestiona pacientes, médicos, citas y consultas
+                                de manera sencilla desde esta plataforma.
+                            </p>
+                        </div>
+
+                        <div class="welcome-symbol">+</div>
+                    </div>
+                </div>
+
+                <!-- Actividad reciente -->
+                <div class="content-card activity-card">
+                    <div class="card-heading">
+                        <div>
+                            <h2>Actividad reciente</h2>
+                            <p>Últimos movimientos del sistema</p>
+                        </div>
+                    </div>
+
+                    <div class="empty-state">
+                        <div class="empty-icon">R</div>
+
+                        <h3>No hay actividades para mostrar</h3>
+
+                        <p>
+                            Las actividades aparecerán aquí cuando se
+                            conecten los módulos.
+                        </p>
+                    </div>
+                </div>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                <p>© 2026 HospitalCare. Sistema de gestión de clínica.</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <script>
+        // Comprueba que exista una sesión iniciada.
+        const token = sessionStorage.getItem("token");
+
+        if (!token) {
+            window.location.href = "login.html";
+        }
+
+        // Muestra la fecha actual.
+        const dateElement = document.getElementById("currentDate");
+
+        dateElement.textContent = new Date().toLocaleDateString("es-DO", {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+
+        // Cierra la sesión y elimina el token almacenado.
+        document.getElementById("logoutButton").addEventListener("click", () => {
+            sessionStorage.removeItem("token");
+            window.location.href = "login.html";
+        });
+    </script>
+
+</body>
+</html>

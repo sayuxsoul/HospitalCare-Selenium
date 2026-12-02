@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ClinicaAPI/ClinicaAPI.csproj" />
+  <Project Path="PasswordHashToolApp/PasswordHashToolApp.csproj" Id="e955a4f4-0466-4829-83a3-d2a077da43b5" />
+</Solution>

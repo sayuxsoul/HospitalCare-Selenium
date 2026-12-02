@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HospitalCare | Citas</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="dashboard-body">
+
+    <div class="dashboard-container">
+
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="sidebar-logo">H</div>
+                <div>
+                    <h2>HospitalCare</h2>
+                    <span>Gestión médica</span>
+                </div>
+            </div>
+
+            <p class="sidebar-section-title">MENÚ PRINCIPAL</p>
+
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item">
+                    <span>⌂</span> Inicio
+                </a>
+                <a href="pacientes.html" class="nav-item">
+                    <span>♙</span> Pacientes
+                </a>
+                <a href="medicos.html" class="nav-item">
+                    <span>⚕</span> Médicos
+                </a>
+                <a href="citas.html" class="nav-item active">
+                    <span>▦</span> Citas
+                </a>
+                <a href="consultas.html" class="nav-item">
+                    <span>▤</span> Consultas
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-user">
+                    <div class="user-avatar">A</div>
+                    <div>
+                        <strong>Administrador</strong>
+                        <small>Cuenta administrativa</small>
+                    </div>
+                </div>
+
+                <button id="logoutButton" class="logout-button" type="button">
+                    Cerrar sesión
+                </button>
+            </div>
+        </aside>
+
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+                <div>
+                    <span class="welcome-label">GESTIÓN DE CITAS</span>
+                    <h1>Citas médicas</h1>
+                    <p>Organiza y administra las citas de los pacientes.</p>
+                </div>
+
+                <div class="header-date">
+                    <span>Fecha actual</span>
+                    <strong id="currentDate">--</strong>
+                </div>
+            </header>
+
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-icon green">C</div>
+                    <div>
+                        <p>Total de citas</p>
+                        <h2 id="totalCitas">--</h2>
+                        <small>Citas registradas</small>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon blue">P</div>
+                    <div>
+                        <p>Pendientes</p>
+                        <h2 id="citasPendientes">--</h2>
+                        <small>Citas por atender</small>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon orange">R</div>
+                    <div>
+                        <p>Realizadas</p>
+                        <h2 id="citasRealizadas">--</h2>
+                        <small>Citas completadas</small>
+                    </div>
+                </article>
+
+            </section>
+
+            <section class="content-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h2>Agenda de citas</h2>
+                        <p>Consulta las citas médicas registradas.</p>
+                    </div>
+                </div>
+
+                <div class="patients-toolbar">
+                    <input
+                        type="search"
+                        id="searchAppointment"
+                        placeholder="Buscar por paciente o médico..."
+                        aria-label="Buscar citas">
+
+                    <input
+                        type="date"
+                        id="appointmentDate"
+                        aria-label="Filtrar por fecha">
+
+                    <button id="searchAppointmentButton" type="button">
+                        Buscar
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table class="patients-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Paciente</th>
+                                <th>Médico</th>
+                                <th>Fecha</th>
+                                <th>Hora</th>
+                                <th>Motivo</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="appointmentsTableBody">
+                            <tr>
+                                <td colspan="8" class="table-empty">
+                                    La agenda de citas está disponible.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                <p>© 2026 HospitalCare. Sistema de gestión de clínica.</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <script>
+        // Verifica que exista una sesión activa.
+        if (!sessionStorage.getItem("token")) {
+            window.location.href = "login.html";
+        }
+
+        // Presenta la fecha actual en español.
+        document.getElementById("currentDate").textContent =
+            new Date().toLocaleDateString("es-DO", {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            });
+
+        // Permite cerrar la sesión del administrador.
+        document.getElementById("logoutButton").addEventListener("click", () => {
+            sessionStorage.removeItem("token");
+            window.location.href = "login.html";
+        });
+    </script>
+
+</body>
+</html>

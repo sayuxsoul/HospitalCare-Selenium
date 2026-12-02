@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HospitalCare | Pacientes</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="dashboard-body">
+
+    <div class="dashboard-container">
+
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="sidebar-logo">H</div>
+                <div>
+                    <h2>HospitalCare</h2>
+                    <span>Gestión médica</span>
+                </div>
+            </div>
+
+            <p class="sidebar-section-title">MENÚ PRINCIPAL</p>
+
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item">
+                    <span>⌂</span> Inicio
+                </a>
+                <a href="pacientes.html" class="nav-item active">
+                    <span>♙</span> Pacientes
+                </a>
+                <a href="medicos.html" class="nav-item">
+                    <span>⚕</span> Médicos
+                </a>
+                <a href="citas.html" class="nav-item">
+                    <span>▦</span> Citas
+                </a>
+                <a href="consultas.html" class="nav-item">
+                    <span>▤</span> Consultas
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-user">
+                    <div class="user-avatar">A</div>
+                    <div>
+                        <strong>Administrador</strong>
+                        <small>Cuenta administrativa</small>
+                    </div>
+                </div>
+
+                <button id="logoutButton" class="logout-button">
+                    Cerrar sesión
+                </button>
+            </div>
+        </aside>
+
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+                <div>
+                    <span class="welcome-label">GESTIÓN DE PACIENTES</span>
+                    <h1>Pacientes</h1>
+                    <p>Administra la información de los pacientes registrados en la clínica.</p>
+                </div>
+
+                <div class="header-date">
+                    <span>Fecha actual</span>
+                    <strong id="currentDate">--</strong>
+                </div>
+            </header>
+
+            <section class="stats-grid">
+                <article class="stat-card">
+                    <div class="stat-icon green">P</div>
+                    <div>
+                        <p>Total de pacientes</p>
+                        <h2 id="totalPacientes">--</h2>
+                        <small>Registros encontrados</small>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon blue">A</div>
+                    <div>
+                        <p>Pacientes activos</p>
+                        <h2 id="pacientesActivos">--</h2>
+                        <small>Cuentas activas</small>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon orange">I</div>
+                    <div>
+                        <p>Pacientes inactivos</p>
+                        <h2 id="pacientesInactivos">--</h2>
+                        <small>Registros desactivados</small>
+                    </div>
+                </article>
+            </section>
+
+            <section class="content-card patients-section">
+
+                <div class="card-heading">
+                    <div>
+                        <h2>Listado de pacientes</h2>
+                        <p>Consulta y administra los registros existentes.</p>
+                    </div>
+
+                    <button class="patients-add-button" id="newPatientButton">
+                        + Nuevo paciente
+                    </button>
+                </div>
+
+                <div class="patients-toolbar">
+                    <input
+                        type="search"
+                        id="searchPatient"
+                        placeholder="Buscar por nombre o cédula..."
+                    >
+                    <button id="searchPatientButton">Buscar</button>
+                </div>
+
+                <div class="table-container">
+                    <table class="patients-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Cédula</th>
+                                <th>Nombre</th>
+                                <th>Apellido</th>
+                                <th>Teléfono</th>
+                                <th>Correo</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="patientsTableBody">
+                            <tr>
+                                <td colspan="8" class="table-empty">
+                                    Cargando pacientes...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Formulario para registrar o editar pacientes -->
+            <div id="patientModal" class="patient-modal" hidden>
+                <div class="patient-modal-content">
+                    <div class="card-heading">
+                        <div>
+                            <h2 id="modalTitle">Nuevo paciente</h2>
+                            <p>Completa los datos del paciente.</p>
+                        </div>
+                        <button type="button" id="closePatientModal" class="modal-close">
+                            ×
+                        </button>
+                    </div>
+
+                    <form id="patientForm">
+                        <input type="hidden" id="patientId">
+
+                        <div class="patient-form-grid">
+                            <div>
+                                <label for="cedula">Cédula *</label>
+                                <input id="cedula" type="text" maxlength="11"
+                                       placeholder="00112345678" required>
+                            </div>
+
+                            <div>
+                                <label for="nombres">Nombre *</label>
+                                <input id="nombres" type="text"
+                                       placeholder="Nombre del paciente" required>
+                            </div>
+
+                            <div>
+                                <label for="apellidos">Apellido *</label>
+                                <input id="apellidos" type="text"
+                                       placeholder="Apellido del paciente" required>
+                            </div>
+
+                            <div>
+                                <label for="fechaNacimiento">Fecha de nacimiento</label>
+                                <input id="fechaNacimiento" type="date">
+                            </div>
+
+                            <div>
+                                <label for="telefono">Teléfono *</label>
+                                <input id="telefono" type="tel"
+                                       placeholder="8095551234" required>
+                            </div>
+
+                            <div>
+                                <label for="correo">Correo electrónico</label>
+                                <input id="correo" type="email"
+                                       placeholder="correo@ejemplo.com">
+                            </div>
+
+                            <div class="patient-form-full">
+                                <label for="direccion">Dirección</label>
+                                <input id="direccion" type="text"
+                                       placeholder="Dirección del paciente">
+                            </div>
+                        </div>
+
+                        <p id="patientFormMessage" role="alert"></p>
+
+                        <div class="patient-form-actions">
+                            <button type="button" id="cancelPatientButton">
+                                Cancelar
+                            </button>
+                            <button type="submit" id="savePatientButton">
+                                Guardar paciente
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <footer class="dashboard-footer">
+                <p>© 2026 HospitalCare. Sistema de gestión de clínica.</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <script>
+        // Verifica que exista una sesión activa.
+        if (!sessionStorage.getItem("token")) {
+            window.location.href = "login.html";
+        }
+
+        // Muestra la fecha actual.
+        document.getElementById("currentDate").textContent =
+            new Date().toLocaleDateString("es-DO", {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            });
+
+        // Cierra la sesión y elimina el token almacenado.
+        document.getElementById("logoutButton").addEventListener("click", () => {
+            sessionStorage.removeItem("token");
+            window.location.href = "login.html";
+        });
+    </script>
+
+    <script src="js/pacientes.js"></script>
+</body>
+</html>
